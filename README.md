@@ -12,6 +12,61 @@ This React starter kit utilizes React 19, TypeScript, Tailwind, and the [shadcn/
 
 Documentation for all Laravel starter kits can be found on the [Laravel website](https://laravel.com/docs/starter-kits).
 
+## React + TypeScript Installation Guide
+
+Follow these steps to ensure React and TypeScript are installed properly for this project.
+
+### 1️⃣ Check React and TypeScript
+
+Open your terminal in the project root and run:
+```powershell
+npm list react react-dom
+npm list --depth 0 typescript
+```
+
+### 2️⃣ Install React and TypeScript (if missing)
+```powershell
+npm install react react-dom
+npm install --save-dev @types/react @types/react-dom
+npm install --save-dev typescript
+```
+
+### 3️⃣ Install Inertia React Adapter
+```powershell
+npm install @inertiajs/react
+```
+
+### 4️⃣ Install Vite React Plugin
+```powershell
+npm install @vitejs/plugin-react
+```
+
+### 5️⃣ Laravel Dependencies
+
+If you get errors like:
+```
+PHP Warning: require(E:\Ecomm\doctors/vendor/autoload.php): Failed to open stream
+```
+then your vendor folder is missing. Install Laravel dependencies:
+```powershell
+composer install
+```
+This will generate the `vendor` folder and fix `autoload.php` errors.
+
+### 6️⃣ Run Development Server
+
+After all dependencies are installed, start your dev server:
+```powershell
+npm run dev
+php artisan serve
+```
+npm install react-icons
+npm install react-awesome-reveal
+npm install framer-motion
+
+
+Now your React + TypeScript components should render properly in your Laravel + Inertia project.
+
 ## Contributing
 
 Thank you for considering contributing to our starter kit! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
