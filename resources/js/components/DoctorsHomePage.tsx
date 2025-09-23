@@ -96,44 +96,132 @@ const UpcomingCourse: React.FC = () => {
   const fcpsDate = new Date("2025-11-15T00:00:00");
   const mrcpDate = new Date("2025-11-20T00:00:00");
   const bcsDate = new Date("2025-12-01T00:00:00");
+  const mbbsDate = new Date("2025-12-28T00:00:00");
 
   const fcpsCountdown = useCountdown(fcpsDate);
   const mrcpCountdown = useCountdown(mrcpDate);
   const bcsCountdown = useCountdown(bcsDate);
+  const mbbsCountdown = useCountdown(mbbsDate);
 
-  const formatCountdown = ({ days, hours, minutes, seconds }: ReturnType<typeof useCountdown>) =>
+  const formatCountdown = ({
+    days,
+    hours,
+    minutes,
+    seconds,
+  }: ReturnType<typeof useCountdown>) =>
     `${days}d ${hours}h ${minutes}m ${seconds}s`;
 
   const courses = [
-    { courseName: "FCPS", title: "Specialized Preparation Course", price: "৳ 13,600", batch: "Batch 12", countdown: formatCountdown(fcpsCountdown), date: "15 November, 2025", totalSeats: 275, availableSeats: 25, duration: "6 Months", weeklyClasses: "3 Days / Week", record: true, support: true, image: "/images/fcps.png" },
-    { courseName: "MRCP", title: "Comprehensive Prep with Mock Tests", price: "৳ 15,000", batch: "Batch 08", countdown: formatCountdown(mrcpCountdown), date: "20 November, 2025", totalSeats: 368, availableSeats: 12, duration: "5 Months", weeklyClasses: "4 Days / Week", record: true, support: true, image: "/images/mrcp.png" },
-    { courseName: "BCS", title: "General BCS Preparation Program", price: "৳ 10,000", batch: "Batch 20", countdown: formatCountdown(bcsCountdown), date: "01 December, 2025", totalSeats: 459, availableSeats: 367, duration: "8 Months", weeklyClasses: "5 Days / Week", record: true, support: true, image: "/images/bcs.png" },
+    {
+      courseName: "FCPS",
+      title: "Specialized Preparation Course",
+      price: "৳ 13,600",
+      batch: "Batch 12",
+      countdown: formatCountdown(fcpsCountdown),
+      date: "15 November, 2025",
+      totalSeats: 275,
+      availableSeats: 25,
+      duration: "6 Months",
+      weeklyClasses: "3 Days / Week",
+      record: true,
+      support: true,
+      image: "/images/fcps.png",
+    },
+    {
+      courseName: "MRCP",
+      title: "Comprehensive Prep with Mock Tests",
+      price: "৳ 15,000",
+      batch: "Batch 08",
+      countdown: formatCountdown(mrcpCountdown),
+      date: "20 November, 2025",
+      totalSeats: 368,
+      availableSeats: 12,
+      duration: "5 Months",
+      weeklyClasses: "4 Days / Week",
+      record: true,
+      support: true,
+      image: "/images/mrcp.png",
+    },
+    {
+      courseName: "BCS",
+      title: "General BCS Preparation Program",
+      price: "৳ 10,000",
+      batch: "Batch 20",
+      countdown: formatCountdown(bcsCountdown),
+      date: "01 December, 2025",
+      totalSeats: 459,
+      availableSeats: 367,
+      duration: "8 Months",
+      weeklyClasses: "5 Days / Week",
+      record: true,
+      support: true,
+      image: "/images/bcs.png",
+    },
+    {
+      courseName: "MBBS",
+      title: "General MBBS Preparation Program",
+      price: "৳ 17,000",
+      batch: "Batch 13",
+      countdown: formatCountdown(mbbsCountdown),
+      date: "28 December, 2025",
+      totalSeats: 459,
+      availableSeats: 367,
+      duration: "3 Months",
+      weeklyClasses: "5 Days / Week",
+      record: true,
+      support: true,
+      image: "/images/fcps.png",
+    },
   ];
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-12 mt-12">
-      <h3 className="text-3xl font-bold mb-10 text-center text-[#1e88c9]">Upcoming Courses</h3>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center">
+      <h3 className="text-3xl font-bold mb-10 text-center text-[#1e88c9]">
+        Upcoming Courses
+      </h3>
+
+      {/* Grid with center alignment */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 px-2 m-a justify-items-center">
         {courses.map((course, i) => (
           <AnimatedCardWrapper key={i} index={i}>
-            <div className="w-full max-w-sm mx-auto bg-white/20 backdrop-blur-xl border border-white/30 rounded-xl py-0 px-6 shadow-2xl hover:shadow-3xl transform hover:-translate-y-4 transition-all duration-400 flex flex-col">
+            <div className="w-full max-w-sm mx-auto bg-white/20 backdrop-blur-xl border border-white/30 rounded-xl py-0 shadow-2xl hover:shadow-3xl transform hover:-translate-y-4 transition-all duration-400 flex flex-col">
+              
+              {/* Image with only top rounded */}
               <div className="relative">
-                <img src={course.image} alt={course.courseName} className="w-full h-20 object-cover rounded-xl" />
+                <img
+                  src={course.image}
+                  alt={course.courseName}
+                  className="w-full h-20 object-cover rounded-t-xl"
+                />
               </div>
-              <div className="p-5 flex-1 flex flex-col text-center">
-                <h5 className="text-xl font-bold text-[#0d47a1]">{course.courseName}</h5>
+
+              {/* Card Content */}
+              <div className="p-4 flex-1 flex flex-col text-center">
+                <h5 className="text-xl font-bold text-[#0d47a1]">
+                  {course.courseName}
+                </h5>
+
                 <div className="text-center my-3">
-                  <p className="text-2xl font-extrabold text-[#d32f2f]">{course.price}</p>
+                  <p className="text-2xl font-extrabold text-[#d32f2f]">
+                    {course.price}
+                  </p>
                 </div>
+
+                {/* Top Info Row */}
                 <div className="flex justify-between items-center mt-2 space-x-2 text-sm">
-                  <div className="flex items-center justify-center bg-blue-50 px-2 py-1 rounded-md flex-[1.2]">
-                    Start {course.date.slice(0, 6)}
+                  <div className="flex items-center justify-center bg-blue-50 px-2 py-1 rounded-md w-auto flex-none">
+                  On {course.date.slice(0, 6)}
                   </div>
-                  <div className="flex items-center justify-center bg-green-50 px-2 py-1 rounded-md flex-[1] font-semibold text-[#1e88c9]">
+                  <div className="flex items-center justify-center bg-green-50 px-2 py-1 rounded-md w-auto flex-none font-semibold text-[#1e88c9]">
                     {course.countdown.split("d")[0]}d Left
                   </div>
-                  <div className="flex items-center justify-center bg-yellow-50 px-2 py-1 rounded-md flex-[1]">{course.batch}</div>
+                  <div className="flex items-center justify-center bg-yellow-50 px-2 py-1 rounded-md w-auto flex-none">
+                    {course.batch}
+                  </div>
                 </div>
+
+
+                {/* Details */}
                 <div className="mt-3 text-sm text-slate-700 space-y-1">
                   <div className="flex justify-between bg-green-50 px-3 py-1 rounded-md">
                     <span className="font-medium">Duration:</span>
@@ -141,24 +229,38 @@ const UpcomingCourse: React.FC = () => {
                   </div>
                   <div className="flex justify-between bg-green-50 px-3 py-1 rounded-md">
                     <span className="font-medium">Weekly Classes:</span>
-                    <span className="font-semibold">{course.weeklyClasses}</span>
+                    <span className="font-semibold">
+                      {course.weeklyClasses}
+                    </span>
                   </div>
                   <div className="flex justify-between bg-green-50 px-3 py-1 rounded-md">
                     <span className="font-medium">Class Record:</span>
-                    <span className={`font-semibold ${course.record ? "text-green-600" : "text-red-600"}`}>{course.record ? "Available" : "Not Available"}</span>
+                    <span
+                      className={`font-semibold ${
+                        course.record ? "text-green-600" : "text-red-600"
+                      }`}
+                    >
+                      {course.record ? "Available" : "Not Available"}
+                    </span>
                   </div>
                 </div>
+
                 <div className="flex-1"></div>
+
+                {/* Seats Info */}
                 <div className="mt-3 pt-3 border-t text-sm text-slate-700 flex justify-between items-center">
                   <div className="flex justify-between bg-blue-50 px-2 py-1 rounded-md flex-1 mr-2">
-                    <span className="font-medium">Total Seats:</span>
+                    <span className="font-medium">Seats:</span>
                     <span className="font-semibold">{course.totalSeats}</span>
                   </div>
                   <div className="flex justify-between bg-yellow-50 px-2 py-1 rounded-md flex-1">
                     <span className="font-medium">Available:</span>
-                    <span className="font-semibold text-[#d32f2f]">{course.availableSeats}</span>
+                    <span className="font-semibold text-[#d32f2f]">
+                      {course.availableSeats}
+                    </span>
                   </div>
                 </div>
+
                 <button className="hikmahmedical-btn mt-4">Enroll Now</button>
               </div>
             </div>
@@ -169,38 +271,197 @@ const UpcomingCourse: React.FC = () => {
   );
 };
 
-// ---------------------- Featured Courses ----------------------
-const Courses: React.FC = () => (
-  <section className="max-w-7xl mx-auto px-6 py-12 mt-10 overflow-hidden">
-    <h3 className="text-3xl font-bold mb-4 text-center">Our Featured Courses</h3>
-    <p className="text-slate-600 mb-8 text-center">Learn with expert doctors and prepare efficiently</p>
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
-      {[
-        { id: 1, title: "FCPS Comprehensive Course", bullets: ["Theory + Viva + OSCE", "Batch size limited", "Mock exams & feedback"], price: "৳ 25,000" },
-        { id: 2, title: "MRCP Part 1 & 2 Prep", bullets: ["Exam-focused lectures", "Question banks & timed tests", "Clinical case reviews"], price: "৳ 30,000" },
-        { id: 3, title: "Clinical Skills & Viva Booster", bullets: ["One-to-one viva practice", "Clinical reasoning drills", "Video-based learning"], price: "৳ 12,000" },
-      ].map((c, i) => (
-        <AnimatedCardWrapper key={c.id} index={i}>
-          <div className="w-full max-w-sm mx-auto bg-white/20 backdrop-blur-xl border border-white/30 rounded-xl p-6 shadow-2xl hover:shadow-3xl transform hover:-translate-y-4 transition-all duration-400">
-            <div className="flex items-center justify-between mb-4">
-              <h4 className="font-bold text-xl text-[#4f46e5]">{c.title}</h4>
-              <span className="text-lg font-extrabold text-[#facc15]">{c.price}</span>
-            </div>
-            <ul className="space-y-3">
-              {c.bullets.map((b, idx) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <span className="w-2 h-2 mt-2 rounded-full bg-gradient-to-r from-[#4f46e5] to-[#facc15]" />
-                  <span className="text-slate-800">{b}</span>
-                </li>
-              ))}
-            </ul>
-            <button className="hikmahmedical-btn mt-4">View Details</button>
+
+
+
+
+// ---------------------- Why Take Our Course ----------------------
+const WhyTakeOurCourse: React.FC = () => {
+  const points = [
+    {
+      title: "Expert Doctors",
+      description:
+        "Learn from highly qualified and experienced doctors who provide practical insights and personalized guidance.",
+    },
+    {
+      title: "Comprehensive Curriculum",
+      description:
+        "Our courses cover all essential topics thoroughly, including theory, practical skills, mock exams, and viva preparation.",
+    },
+    {
+      title: "Flexible Learning",
+      description:
+        "Attend live online Zoom sessions or watch recorded lectures at your convenience to fit your schedule.",
+    },
+    {
+      title: "Personalized Feedback",
+      description:
+        "Receive individual feedback on mock exams and performance to identify strengths and areas for improvement.",
+    },
+  ];
+
+  const fadeLeft = { hidden: { opacity: 0, x: -50 }, visible: { opacity: 1, x: 0, transition: { duration: 0.8 } } };
+  const fadeRight = { hidden: { opacity: 0, x: 50 }, visible: { opacity: 1, x: 0, transition: { duration: 0.8 } } };
+
+  return (
+    <section className="max-w-6xl mx-auto px-6 py-12 mt-12">
+      <h3 className="text-3xl font-bold mb-6 text-center text-[#1e88c9]">
+        Why Take Our Course?
+      </h3>
+      <p className="text-slate-700 text-center mb-16">
+        We provide a structured learning experience combining theory, practical exercises, and personalized guidance to ensure your success.
+      </p>
+
+      <div className="space-y-20">
+        {points.map((point, idx) => (
+          <div
+            key={idx}
+            className={`flex flex-col md:flex-row items-center md:items-start ${idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-8`}
+          >
+            {/* Text content */}
+            <motion.div
+              className="md:w-1/2"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.2 }}
+              variants={idx % 2 === 0 ? fadeLeft : fadeRight}
+            >
+              <h4 className="text-2xl font-semibold text-[#0d47a1]">{point.title}</h4>
+              <p className="text-slate-700 mt-2">{point.description}</p>
+            </motion.div>
+
+            {/* Image */}
+            <motion.div
+              className="md:w-1/2 h-64 rounded-lg overflow-hidden"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.2 }}
+              variants={idx % 2 === 0 ? fadeRight : fadeLeft}
+            >
+              <img
+                src="/images/course-1.webp"
+                alt={point.title}
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
           </div>
-        </AnimatedCardWrapper>
-      ))}
-    </div>
-  </section>
-);
+        ))}
+      </div>
+    </section>
+  );
+};
+
+
+
+
+
+// ---------------------- Featured Courses (Updated) ----------------------
+const FeaturedCourses: React.FC = () => {
+  const featured = [
+    {
+      courseName: "FCPS Comprehensive",
+      title: "Theory + Viva + OSCE",
+      price: "৳ 25,000",
+      duration: "6 Months",
+      weeklyClasses: "3 Days / Week",
+      record: true,
+      support: true,
+      image: "/images/fcps.png",
+    },
+    {
+      courseName: "MRCP Part 1 & 2",
+      title: "Exam-focused Lectures",
+      price: "৳ 30,000",
+      duration: "5 Months",
+      weeklyClasses: "4 Days / Week",
+      record: true,
+      support: true,
+      image: "/images/mrcp.png",
+    },
+    {
+      courseName: "Clinical Skills Booster",
+      title: "One-to-one Viva Practice",
+      price: "৳ 12,000",
+      duration: "3 Months",
+      weeklyClasses: "2 Days / Week",
+      record: true,
+      support: true,
+      image: "/images/bcs.png",
+    },
+    {
+      courseName: "Advanced MBBS Prep",
+      title: "Full Clinical Coverage",
+      price: "৳ 17,000",
+      duration: "4 Months",
+      weeklyClasses: "3 Days / Week",
+      record: true,
+      support: true,
+      image: "/images/fcps.png",
+    },
+  ];
+
+  return (
+    <section className="max-w-7xl mx-auto px-6 py-12 mt-12">
+      <h3 className="text-3xl font-bold mb-10 text-center text-[#1e88c9]">
+        Featured Courses
+      </h3>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 justify-items-center">
+        {featured.map((course, i) => (
+          <AnimatedCardWrapper key={i} index={i}>
+            <div className="w-full max-w-sm mx-auto bg-white/20 backdrop-blur-xl border border-white/30 rounded-xl py-0 shadow-2xl hover:shadow-3xl transform hover:-translate-y-4 transition-all duration-400 flex flex-col">
+              {/* Image */}
+              <div className="relative">
+                <img
+                  src={course.image}
+                  alt={course.courseName}
+                  className="w-full h-20 object-cover rounded-t-xl"
+                />
+              </div>
+
+              {/* Card Content */}
+              <div className="p-4 flex-1 flex flex-col text-center">
+                <h5 className="text-xl font-bold text-[#0d47a1]">
+                  {course.courseName}
+                </h5>
+                <p className="text-sm text-slate-700 my-2">{course.title}</p>
+
+                <div className="text-center my-2">
+                  <p className="text-2xl font-extrabold text-[#d32f2f]">
+                    {course.price}
+                  </p>
+                </div>
+
+
+                {/* Details */}
+                <div className="mt-3 text-sm text-slate-700 space-y-1">
+                  <div className="flex justify-between bg-blue-50 px-3 py-1 rounded-md">
+                    <span className="font-medium">Duration:</span>
+                    <span className="font-semibold">{course.duration}</span>
+                  </div>
+                  <div className="flex justify-between bg-blue-50 px-3 py-1 rounded-md">
+                    <span className="font-medium">Weekly Classes:</span>
+                    <span className="font-semibold">{course.weeklyClasses}</span>
+                  </div>
+                  <div className="flex justify-between bg-blue-50 px-3 py-1 rounded-md">
+                    <span className="font-medium">Class Record:</span>
+                    <span className={`font-semibold ${course.record ? "text-green-600" : "text-red-600"}`}>
+                      {course.record ? "Available" : "Not Available"}
+                    </span>
+                  </div>
+                </div>
+
+                <button className="hikmahmedical-btn mt-4">View Details</button>
+              </div>
+            </div>
+          </AnimatedCardWrapper>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+
 
 
 
@@ -230,6 +491,129 @@ const TeachersCarousel: React.FC = () => (
     </div>
   </section>
 );
+
+
+
+
+
+// ---------------------- Course Overview ----------------------
+const CourseOverview: React.FC = () => {
+  const courses = [
+    {
+      id: 1,
+      title: "FCPS Comprehensive Course",
+      bullets: [
+        "Theory + Viva + OSCE",
+        "Mock exams & personalized feedback",
+        "Clinical skills development",
+      ],
+      online: true,
+      record: true,
+      description:
+        "This comprehensive FCPS course is designed for aspiring specialists. It covers theory, viva, and OSCE preparation in detail. Students receive mock exams and personalized feedback to identify strengths and weaknesses. Clinical skills are emphasized to ensure practical competence in real-world scenarios.",
+    },
+    {
+      id: 2,
+      title: "MRCP Part 1 & 2 Prep",
+      bullets: [
+        "Exam-focused lectures",
+        "Interactive Zoom sessions",
+        "Clinical case reviews",
+      ],
+      online: true,
+      record: true,
+      description:
+        "Prepare for MRCP Part 1 and 2 with focused, exam-oriented lectures. Interactive Zoom sessions allow direct engagement with expert doctors. Clinical case reviews help strengthen diagnostic reasoning. Recorded sessions enable students to revisit complex topics anytime for thorough understanding.",
+    },
+    {
+      id: 3,
+      title: "Clinical Skills & Viva Booster",
+      bullets: [
+        "One-to-one viva practice",
+        "Clinical reasoning drills",
+        "Video-based learning",
+      ],
+      online: true,
+      record: true,
+      description:
+        "Enhance your clinical skills and viva performance through personalized guidance. One-to-one sessions allow focused practice and feedback. Clinical reasoning drills develop problem-solving abilities. Video-based learning ensures flexible practice and revision at your own pace.",
+    },
+    {
+      id: 4,
+      title: "BCS Preparation Program",
+      bullets: [
+        "General BCS subjects coverage",
+        "Mock tests & performance review",
+        "Recorded online lectures",
+      ],
+      online: true,
+      record: true,
+      description:
+        "This BCS preparation program offers comprehensive coverage of general subjects. Mock tests and performance reviews help identify areas for improvement. Recorded online lectures provide flexibility in learning. Students gain both theoretical knowledge and exam practice to maximize success.",
+    },
+  ];
+
+  const fadeLeft = { hidden: { opacity: 0, x: -50 }, visible: { opacity: 1, x: 0, transition: { duration: 0.8 } } };
+  const fadeRight = { hidden: { opacity: 0, x: 50 }, visible: { opacity: 1, x: 0, transition: { duration: 0.8 } } };
+
+  return (
+    <section className="max-w-6xl mx-auto px-6 py-12 mt-12">
+      <h3 className="text-3xl font-bold mb-6 text-center text-[#1e88c9]">
+        Course Overview
+      </h3>
+      <p className="text-slate-700 text-center mb-16">
+        Learn from expert doctors through structured online Zoom sessions. Each course is designed to provide thorough theoretical knowledge, practical skills, and recorded sessions for flexible learning.
+      </p>
+
+      <div className="space-y-20">
+        {courses.map((course, idx) => (
+          <div
+            key={course.id}
+            className={`flex flex-col md:flex-row items-center md:items-start ${idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-8`}
+          >
+            {/* Text content */}
+            <motion.div
+              className="md:w-1/2"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.2 }}
+              variants={idx % 2 === 0 ? fadeLeft : fadeRight}
+            >
+              <h4 className="text-2xl font-semibold text-[#0d47a1]">{course.title}</h4>
+              <ul className="list-disc list-inside space-y-1 text-slate-700 mt-2">
+                {course.bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+              <p className="text-slate-700 mt-2">{course.description}</p>
+              <p className="text-sm text-slate-600 mt-1">
+                Mode: {course.online ? "Online via Zoom" : "Offline"} | {course.record ? "Recorded sessions available" : "No recordings"}
+              </p>
+            </motion.div>
+
+            {/* Image */}
+            <motion.div
+              className="md:w-1/2 h-64 rounded-lg overflow-hidden"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.2 }}
+              variants={idx % 2 === 0 ? fadeRight : fadeLeft}
+            >
+              <img
+                src="/images/course-1.webp"
+                alt={course.title}
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+
+
 
 
 // ---------------------- Testimonials ----------------------
@@ -282,13 +666,16 @@ const DoctorsHomePage: React.FC = () => {
       <main className="py-8">
         <Hero />
         <UpcomingCourse />
-        <Courses />
+        <WhyTakeOurCourse /> 
+        <FeaturedCourses /> 
         <TeachersCarousel />
+        <CourseOverview />
         <TestimonialsCarousel />
       </main>
       <Footer />
     </div>
   );
 };
+
 
 export default DoctorsHomePage;

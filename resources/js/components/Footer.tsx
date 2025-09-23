@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
         <div>
           <h3 className="text-xl font-semibold text-white mb-4">Contact</h3>
           <p className="text-gray-400 text-sm">Email: info@hikmahmedical.com</p>
-          <p className="text-gray-400 text-sm mt-1">Phone: +880 1234-567890</p>
+          <p className="text-gray-400 text-sm mt-1">Phone: +880 1737-226404</p>
           <div className="flex items-center gap-4 mt-5">
             <a href="#" className="p-3 rounded-full bg-gray-800 hover:bg-[#1e88c9] transition text-white flex items-center justify-center"><FaFacebookF /></a>
             <a href="#" className="p-3 rounded-full bg-gray-800 hover:bg-[#1e88c9] transition text-white flex items-center justify-center"><FaTwitter /></a>
