@@ -22,7 +22,7 @@ const Navbar: React.FC = () => {
           <a className="hover:text-indigo-600 px-4 py-2" href="#instructors" onClick={() => setMenuOpen(false)}>Instructors</a>
           <a className="hover:text-indigo-600 px-4 py-2" href="#schedule" onClick={() => setMenuOpen(false)}>Schedule</a>
           <a className="hover:text-indigo-600 px-4 py-2" href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-          <a className="bg-[#1e88c9] hover:bg-[#1565c0] text-white px-4 py-2 rounded-md shadow-sm text-sm" href="#enroll" onClick={() => setMenuOpen(false)}>Enroll</a>
+          <a className="bg-[#00a6f4] hover:bg-[#0091db] text-white px-4 py-2 rounded-sm shadow-sm text-sm" href="#enroll" onClick={() => setMenuOpen(false)}>Enroll</a>
         </nav>
 
         {/* Mobile menu button */}

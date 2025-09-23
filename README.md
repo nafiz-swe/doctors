@@ -63,6 +63,9 @@ php artisan serve
 npm install react-icons
 npm install react-awesome-reveal
 npm install framer-motion
+npm install @heroicons/react
+# অথবা yarn use করলে:
+yarn add @heroicons/react
 
 
 Now your React + TypeScript components should render properly in your Laravel + Inertia project.

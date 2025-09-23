@@ -50,7 +50,7 @@ const Footer: React.FC = () => {
     />
     <button
       type="submit"
-      className="px-4 py-2 bg-[#1e88c9] text-white text-sm rounded-r-md hover:bg-[#1565c0] transition font-semibold"
+      className="px-4 py-2 bg-[#00a6f4] text-white text-sm rounded-r-md hover:bg-[#0091db] transition font-semibold cursor-pointer"
     >
       Subscribe
     </button>
